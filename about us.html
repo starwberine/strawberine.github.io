@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kaney and Renzy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Sansita+Swashed&display=swap" rel="stylesheet" />
+
+<style>
+  body {
+    background-color: #C8A2C8; 
+    font-family: 'Pacifico', cursive;
+    margin: 0;
+    padding: 0;
+  }
+
+  #passwordOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    flex-direction: column;
+  }
+
+  #passwordOverlay h2 {
+    font-family: 'Sansita Swashed', cursive;
+    margin-bottom: 20px;
+  }
+
+  #passwordOverlay input[type="password"] {
+    padding: 10px;
+    font-size: 16px;
+    width: 200px;
+  }
+
+  #passwordOverlay button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+h1 {
+  text-align: center;
+  font-family: 'Pacifico', cursive;
+  font-size: 48px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tab {
+  padding: 14px 20px;
+  cursor: pointer;
+  background-color: #fff;
+  border: 2px solid #ccc;
+  margin: 0 5px;
+  border-radius: 8px;
+  font-family: 'Sansita Swashed', cursive;
+  font-size: 18px;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.tab:hover {
+  background-color: #f0f0f0;
+  border-color: #999;
+}
+
+.active {
+  background-color: #fff;
+  border-color: #333;
+}
+
+.content {
+  display: none;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Sansita Swashed', cursive;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 20px;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.letter-message {
+  font-family: 'Pacifico', cursive;
+  background-color: #fff; 
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 2px solid #ccc;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  max-width: 100%;
+  display: inline-block;
+}
+
+.music-list audio {
+  display: block;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.images-grid img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer; 
+  transition: transform 0.2s;
+}
+
+.images-grid img:hover {
+  transform: scale(1.05);
+}
+
+#imageModal {
+  display: none; 
+  position: fixed;
+  z-index: 99999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+#imageModal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div id="passwordOverlay">
+  <h2>ENTER PASSWORD</h2>
+  <input type="password" id="passwordInput" placeholder="Enter password" />
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="mainContent" style="display:none;">
+  <h1>KANEY AND RENZY</h1>
+  
+  <div class="tabs">
+    <div class="tab active" data-tab="letter">LETTER</div>
+    <div class="tab" data-tab="music">MUSIC</div>
+    <div class="tab" data-tab="photo">PHOTO</div>
+  </div>
+
+  <div id="letter" class="content" style="display:block;">
+    <div class="letter-message">
+      yaayyy I always appriciate you kaya hindi lang halata kase nakaka hiya naman na i 
+      ano sayo directly that’s why dinadaan ko na lang sa repost or what - kaney
+    </div>
+    <div class="letter-message">
+      always remember if u have a problem, anytime pede 
+      kang mag open saken and u can lean in my shoulders anytime if u 
+      feel alone and sad i’ll be your safe place temporarily no matter 
+      how suck is life, i hope you never forget that i am always here for 
+      you cause no matter how cruel the world is, you’ll always have me, 
+      we’ll always find a answer to all your questions okay? - renzy
+    </div>
+    <div class="letter-message">
+      sorry for being chatty, I didn’t mean 
+      for you to know that, but I hope you’ll be fine 
+      and stop questioning yourself whether you’re bad 
+      or if you deserve that because, to be honest, you’re 
+      not a bad person. You’re actually the kindest soul 
+      I’ve ever met, and you’re worth it and deserve all the happiness you want - kaney
+    </div>
+    <div class="letter-message">
+      If ever want niya ako makausap about saten it’s okay
+      I have time naman for that
+      Haharap ako
+      Like a true man
+      For us
+      Gagawin ko lahat - renzy
+    </div>
+    <div class="letter-message">
+      I’m truly grateful to have met you, 
+      even though we’ve only known each other for a 
+      short time. We’ve already shared so much and you 
+      always make an effort to understand, encourage, and 
+      support me in everything, big or small. I hope what we 
+      have lasts and continues to grow in the days to come. - kaney
+    </div>
+  </div>
+
+  <div id="music" class="content">
+    <div class="music-list">
+      <p>Wide Awake</p>
+      <audio controls>
+        <source src="c:\Users\ADMIN\Downloads\Katy Perry - Wide Awake (Official Video) - KatyPerryVEVO.mp3" type="audio/mpeg" />
+      </audio>
+
+      <p>LDR</p>
+      <audio controls>
+        <source src="c:\Users\ADMIN\Downloads\Shoti - LDR - LatinHype.mp3" type="audio/mpeg" />
+      </audio>
+
+      <p>Take A Chance With Me</p>
+      <audio controls>
+        <source src="c:\Users\ADMIN\Downloads\NIKI - Take A Chance With Me (Official Lyric Video) - NIKI.mp3" type="audio/mpeg" />
+      </audio>
+
+      <p>Saksi Ang Langit</p>
+      <audio controls>
+        <source src="c:\Users\ADMIN\Downloads\December Avenue - Saksi Ang Langit (OFFICIAL LYRIC VIDEO) - December Avenue.mp3" type="audio/mpeg" />
+      </audio>
+
+      <p>Take All The Love</p>
+      <audio controls>
+        <source src="c:\Users\ADMIN\Downloads\Arthur Nery - TAKE ALL THE LOVE - Cakes & Eclairs.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </div>
+
+  <div id="photo" class="content">
+    <div class="images-grid">
+      <img src="c:\Users\ADMIN\Downloads\8b89f645-21eb-4fe3-9078-02bf613664e7.jfif" alt="Photo 1" />
+      <img src="c:\Users\ADMIN\OneDrive\Pictures\d30169dd-822a-4af2-bafa-e7104023d0b4.jpg" alt="Photo 2" />
+      <img src="c:\Users\ADMIN\Downloads\61d14115-005d-4e4e-b246-db4cf2ed8bdb.jfif" alt="Photo 3" />
+      <img src="c:\Users\ADMIN\Downloads\102bc141-ab21-4b99-8e75-c90b892a0cb8.jfif" alt="Photo 4" />
+      <img src="c:\Users\ADMIN\Downloads\61b64ea7-cdf8-4ea3-9ce7-8c699196cd09.jfif" alt="Photo 5" />
+      <img src="c:\Users\ADMIN\Downloads\779178c6-b5cf-47b7-82ff-feb8d572e3d8.jfif" alt="Photo 6" />
+      <img src="c:\Users\ADMIN\Downloads\1f8c9b2b-1d7a-4bc3-a918-75180878aa27.jfif" alt="Photo 7" />
+      <img src="c:\Users\ADMIN\Downloads\2d66100f-a6f5-4869-8543-9bb30777250e.jfif" alt="Photo 8" />
+      <img src="c:\Users\ADMIN\Downloads\b42d6189-889b-4099-b01b-0d50c2cd69e3.jfif" alt="Photo 9" />
+      <img src="c:\Users\ADMIN\Downloads\efb578bd-324a-49d3-b804-d838511f17f7.jfif" alt="Photo 10" />
+    </div>
+  </div>
+</div>
+
+<div id="imageModal">
+  <img src="" alt="Full Image" />
+</div>
+
+<script>
+  
+  function checkPassword() {
+    const input = document.getElementById('passwordInput').value;
+    if (input === '1109') {
+      document.getElementById('passwordOverlay').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+    } else {
+      alert('Incorrect password! Please try again.');
+    }
+  }
+
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      contents.forEach(c => c.style.display = 'none');
+
+      const selected = tab.getAttribute('data-tab');
+      document.getElementById(selected).style.display = 'block';
+
+    });
+  });
+
+  document.querySelectorAll('#music audio').forEach(audio => {
+    audio.addEventListener('play', () => {
+      document.querySelectorAll('#music audio').forEach(other => {
+        if (other !== audio) {
+          other.pause();
+        }
+      });
+    });
+  });
+
+  const images = document.querySelectorAll('.images-grid img');
+  const modal = document.getElementById('imageModal');
+  const modalImg = modal.querySelector('img');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+    });
+  });
+
+  modal.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+</script>
+</body>
+</html>
